@@ -10,9 +10,14 @@ All the thinking is done in Prolog (the `.pl` files). The web page is only there
 
 ## Features
 
-- Counter Pick - type in one to five enemy heroes and it gives you the best heroes to counter them, ranked by score. It uses saved facts (like Khufra counters Fanny) and also rules based on hero tags (like an anti-dash hero counters a dash hero).
-- Draft Board - checks your team for missing roles and damage balance, then suggests the best pick for each role.
-- Counter Build - picks boots, defense items, anti-heal and the main items based on the enemy team (how much physical or magic damage, how much crowd control, if they have healing or burst).
+- Counter Pick - type in one to five enemy heroes and it gives you the best heroes to counter them, ranked by score. It uses saved facts (like Khufra counters Fanny) and 
+              also rules based on hero tags (like an anti-dash hero counters a dash hero). 
+               - When you first open the page (before picking anyone), it shows a start screen with a recommended hero for each role, the heroes that counter the one 
+              you click, and the details of that hero.
+- Draft Board  - checks your team for missing roles and damage balance, then suggests the best pick for each role.
+               - Hover over any suggested hero to see a card with the enemy heroes it counters and how its score was added up.
+- Counter Build - picks boots, defense items, anti-heal and the main items based on the enemy team (how much physical or magic damage, how much crowd control, if they 
+               have healing or burst).
 - Meta - a tier list and ban suggestions for the current season (November 2026).
 - Hero database - 133 heroes and 54 items, plus `why_counter/2` which explains why one hero counters another.
 
@@ -79,6 +84,21 @@ swipl -g run_tests -t halt tests/tests.pl
 ```
 
 All the tests should pass.
+
+## How the counter score works
+
+The number you see on a suggested hero is its counter score. It is worked out by `counter_score_against_team/3` in `counters.pl`. For every enemy hero, the suggested hero gets:
+
+- 3 points for a hard counter (a saved fact)
+- 2 points for a soft counter (a saved fact)
+- 1 point for a tag-based counter (Prolog works it out from the hero tags)
+
+Then it gets a meta bonus: +2 if the hero is S+ tier this season, +1 if it is S tier.
+
+Example: with the enemy team Helcurt, Selena, Suyou, Aulus and Ling, Khufra scores 5. That is +3 (hard counter to Ling), +1 (his anti-dash tag counters Suyou) and +1 (S tier bonus). On the web page you can hover over a hero to see this breakdown.
+
+In the Draft Board's "best pick per role" list the score also adds a team fit number (tier, meta, synergy with your team and damage type balance).
+
 
 ## Sample queries
 
